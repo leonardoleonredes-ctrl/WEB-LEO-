@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Axxion Academy — Formamos creadores de impacto. Aprende creación de contenido, edición de video, TikTok Ads, IA y programación web. Cupos limitados por cohorte.">
+    <meta property="og:title" content="Axxion Academy — Visión de Vanguardia">
+    <meta property="og:description" content="Formamos creadores de impacto a través de guiones de alto impacto, estrategia y creatividad. Programas élite en contenido, video, ads e IA.">
+    <meta property="og:image" content="https://i.ibb.co/xqDtfZBf/5ff8125e-f7bd-477f-879f-82fc37e99deb.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Axxion Academy - Visión de Vanguardia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee { animation: marquee 18s linear infinite; }
+
+        .bg-tech-pattern {
+            background-color: #0E1117;
+            background-image: linear-gradient(rgba(14, 17, 23, 0.85), rgba(14, 17, 23, 0.95)), url('https://i.ibb.co/xqDtfZBf/5ff8125e-f7bd-477f-879f-82fc37e99deb.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .outline-text-cyan {
+            -webkit-text-stroke: 1px #00e5ff;
+            color: transparent;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .faq-card.active .faq-answer { max-height: 500px; }
+        .faq-card.active .faq-icon { transform: rotate(45deg); }
+    </style>
+</head>
+<body class="bg-tech-pattern text-white overflow-x-hidden">
+
+    <section class="relative bg-black/40 min-h-screen flex flex-col justify-between pt-6 overflow-hidden border-b-4 border-[#00e5ff] backdrop-blur-sm">
+        
+        <nav class="container mx-auto px-6 flex justify-between items-center z-50 sticky top-0 bg-[#0E1117]/95 py-4 backdrop-blur-sm border-b border-zinc-800">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-zinc-800 rounded-full flex items-center justify-center border border-[#00ff66]">
+                    <span class="text-[#00ff66] font-bold text-xs">AX</span>
+                </div>
+                <div class="font-display font-extrabold text-xl tracking-tighter text-[#00ff66] uppercase">
+                    Axxion <span class="font-normal text-white lowercase">academy</span>
+                </div>
+            </div>
+            <div class="hidden lg:flex space-x-6 font-semibold text-xs tracking-widest text-zinc-300">
+                <a href="#about" class="hover:text-[#00e5ff] transition">SOBRE NOSOTROS</a>
+                <a href="#cursos" class="hover:text-[#00e5ff] transition">CURSOS</a>
+                <a href="#portafolio" class="hover:text-[#00e5ff] transition">PORTAFOLIO</a>
+                <a href="#testimonios" class="hover:text-[#00e5ff] transition">TESTIMONIOS</a>
+                <a href="#faqs" class="hover:text-[#00e5ff] transition">FAQS</a>
+                <a href="#blog" class="hover:text-[#00e5ff] transition">BLOG</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#reserva" class="bg-[#00ff66] text-black px-4 py-2 font-extrabold text-xs hover:bg-[#00e5ff] hover:text-black transition uppercase tracking-wider hidden sm:inline-block">
+                    Inscribirme Ya ↗
+                </a>
+                <button id="menu-toggle" class="lg:hidden flex flex-col gap-1.5 p-2" onclick="toggleMenu()">
+                    <span class="block w-5 h-0.5 bg-white transition-all" id="bar1"></span>
+                    <span class="block w-5 h-0.5 bg-white transition-all" id="bar2"></span>
+                    <span class="block w-5 h-0.5 bg-white transition-all" id="bar3"></span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="hidden lg:hidden fixed top-[65px] left-0 w-full bg-[#0E1117] border-b-2 border-[#00ff66] z-50 px-6 py-6 space-y-4">
+            <a href="#about" onclick="toggleMenu()" class="block text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-[#00e5ff] transition py-2 border-b border-zinc-800">SOBRE NOSOTROS</a>
+            <a href="#cursos" onclick="toggleMenu()" class="block text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-[#00e5ff] transition py-2 border-b border-zinc-800">CURSOS</a>
+            <a href="#portafolio" onclick="toggleMenu()" class="block text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-[#00e5ff] transition py-2 border-b border-zinc-800">PORTAFOLIO</a>
+            <a href="#testimonios" onclick="toggleMenu()" class="block text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-[#00e5ff] transition py-2 border-b border-zinc-800">TESTIMONIOS</a>
+            <a href="#faqs" onclick="toggleMenu()" class="block text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-[#00e5ff] transition py-2 border-b border-zinc-800">FAQS</a>
+            <a href="#blog" onclick="toggleMenu()" class="block text-xs font-bold uppercase tracking-widest text-zinc-300 hover:text-[#00e5ff] transition py-2 border-b border-zinc-800">BLOG</a>
+            <a href="#reserva" onclick="toggleMenu()" class="block w-full text-center bg-[#00ff66] text-black py-3 font-extrabold text-xs uppercase tracking-wider hover:bg-[#00e5ff] transition mt-2">Inscribirme Ya ↗</a>
+        </div>
+
+        <div class="bg-gradient-to-r from-red-950 via-black to-red-950 border-b border-red-500/30 py-2 text-center text-xs tracking-widest font-bold flex justify-center items-center gap-4 px-4 z-40">
+            <span class="text-red-500 animate-pulse">● CIERRE DE INSCRIPCIONES:</span>
+            <div id="countdown" class="font-mono text-[#00ff66] bg-black px-3 py-1 border border-zinc-800">00d : 00h : 00m : 00s</div>
+            <span class="text-zinc-600">|</span>
+            <div id="global-seats" class="font-mono text-[#00ff66] bg-black px-3 py-1 border border-zinc-800 uppercase">QUEDAN -- CUPOS TOTALES</div>
+            <span class="hidden md:inline text-zinc-400">CUPOS LIMITADOS POR COHORTE</span>
+        </div>
+
+        <div class="container mx-auto px-6 relative flex flex-col md:flex-row items-center justify-between flex-grow z-10 pt-16 md:pt-0 pb-12">
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0">
+                <h1 class="font-extrabold text-[12vw] leading-none outline-text-cyan tracking-tighter uppercase text-center opacity-30">AXXION<br>ACADEMY</h1>
+            </div>
+
+            <div class="w-full md:w-1/4 flex flex-col space-y-6 z-20 bg-black/60 p-4 md:bg-transparent rounded mb-8 md:mb-0">
+                <div class="border-l-4 border-[#00ff66] pl-4"><h3 class="text-5xl font-extrabold text-[#00ff66] tracking-tight">500+</h3><p class="text-sm text-zinc-100 font-medium">CREA</p></div>
+                <div class="border-l-4 border-[#00ff66] pl-4"><h3 class="text-5xl font-extrabold text-[#00ff66] tracking-tight">125+</h3><p class="text-sm text-zinc-100 font-medium">PROJECT</p></div>
+                <div class="border-l-4 border-[#00ff66] pl-4"><h3 class="text-5xl font-extrabold text-[#00ff66] tracking-tight">450+</h3><p class="text-sm text-zinc-100 font-medium">MEDIA FEATURES</p></div>
+            </div>
+
+            <div class="w-full md:w-1/2 flex flex-col items-center justify-center order-2 md:order-1 z-10 relative">
+                <div class="relative h-[60vh] md:h-[75vh] w-full flex items-center justify-center">
+                    <img src="https://i.ibb.co/xqDtfZBf/5ff8125e-f7bd-477f-879f-82fc37e99deb.png" alt="Visionaria Estratégica" class="h-full object-cover filter contrast-125 brightness-90 opacity-80 mix-blend-screen">
+                </div>
+
+                <div class="absolute bottom-10 left-10 z-20 bg-[#00ff66] text-black px-6 py-8 shadow-2xl max-w-sm">
+                    <h2 class="font-extrabold text-2xl uppercase leading-tight tracking-tight">VISONARIA<br>ESTRATÉDICA</h2>
+                    <p class="text-[10px] font-medium tracking-wider uppercase mt-1">CLARA • DINÁMICA • CONFIABLE</p>
+                </div>
+                <div class="absolute top-10 right-10 z-0">
+                    <span class="font-extrabold text-[120px] outline-text-cyan leading-none tracking-tighter opacity-70">CAPA</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-[120%] bg-[#00ff66] text-black py-4 transform rotate-[-2deg] origin-bottom-left z-30 overflow-hidden border-t-2 border-b-2 border-black shadow-lg">
+            <div class="flex whitespace-nowrap animate-marquee font-black text-2xl tracking-wider uppercase">
+                <span class="mx-4">★ CREA</span><span class="mx-4">★ CONECTA</span><span class="mx-4">★ IMPACTA</span><span class="mx-4">★ CONVIERTE</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-black/60 py-32 px-6 border-b-4 border-black backdrop-blur-sm">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <p class="text-[#00e5ff] uppercase tracking-widest text-xs font-semibold">★ SOBRE NOSOTROS</p>
+                <h2 class="font-extrabold text-4xl md:text-5xl leading-none uppercase text-white">CONOCIMIENTO A LA VANGUARDIA.</h2>
+                <p class="text-zinc-400 text-sm leading-relaxed">
+                    Formamos creadores de impacto a través de guiones de alto impacto, combinando estrategia, creatividad y enfoque para conectar, sostener y convertir. Ensenamos a estructurar mensajes que captan la atención y mantienen el interés.
+                </p>
+                <div class="pt-4 space-y-3 font-semibold uppercase text-xs tracking-wider text-zinc-300">
+                    <div><span class="text-[#00ff66] text-sm mr-2">✦</span> 8 años de experiencia en la industria audiovisual</div>
+                    <div><span class="text-[#00ff66] text-sm mr-2">✦</span> Enfoque basado en retención psicológica y algoritmos</div>
+                </div>
+            </div>
+            <div class="relative flex justify-center">
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-[#00e5ff] z-0"></div>
+                <div class="relative z-10 bg-[#1A1F29] p-4 border border-zinc-800 w-full max-w-md">
+                    <img src="https://i.ibb.co/xqDtfZBf/5ff8125e-f7bd-477f-879f-82fc37e99deb.png" alt="About Axxion" class="w-full h-auto filter grayscale opacity-40">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vsl" class="bg-black py-24 px-6 border-b-4 border-black relative overflow-hidden">
+        <div class="container mx-auto max-w-4xl text-center">
+            <p class="text-[#00ff66] uppercase tracking-widest text-xs font-semibold mb-3">★ VIDEO PRESENTACIÓN</p>
+            <h2 class="font-extrabold text-3xl md:text-5xl uppercase leading-none text-white mb-12">DESCUBRE LA METODOLOGÍA<br><span class="text-[#00e5ff]">AXXION ACADEMY</span></h2>
+            
+            <div class="border border-zinc-800 bg-[#1A1F29] p-3 relative shadow-[0_0_35px_rgba(0,229,255,0.15)] group hover:border-[#00e5ff] transition duration-300">
+                <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#00e5ff]"></div>
+                <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#00ff66]"></div>
+                
+                <div class="w-full aspect-video bg-black relative overflow-hidden">
+                    <iframe class="w-full h-full border-0" 
+                            src="https://www.youtube.com/embed/VIDEO_ID_AQUÍ?rel=0&modestbranding=1" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="mt-10">
+                <a href="#reserva" class="inline-block bg-[#00ff66] text-black font-extrabold px-8 py-4 text-sm tracking-wider uppercase hover:bg-[#00e5ff] transition shadow-[0_0_20px_rgba(0,255,102,0.3)]">
+                    Elegir mi cohorte y reservar lugar ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cursos" class="bg-[#0E1117] py-32 px-6 border-b-4 border-black relative">
+        <div class="container mx-auto">
+            <p class="text-[#00ff66] uppercase tracking-widest text-xs font-semibold mb-3">★ PILARES DE FORMACIÓN</p>
+            <h2 class="font-extrabold text-4xl md:text-6xl max-w-4xl leading-none uppercase mb-16">PROGRAMAS DE ENTRENAMIENTO ÉLITE.</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="border border-zinc-800 bg-[#1A1F29] p-8 flex flex-col justify-between group hover:border-[#00ff66] transition duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00ff66]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00ff66]"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-6"><span class="bg-[#990000] text-white text-[10px] font-mono px-3 py-1 uppercase tracking-widest font-bold">Mentalidad</span><span class="text-zinc-600 text-sm font-mono">PRO</span></div>
+                        <h3 class="font-extrabold text-xl uppercase mb-4 text-white">Creación de Contenido Pro</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-6">Piensa como un creador de contenido, esto te ayudara a saber que quiere ver tu publico, como ,cuando, donde y en que tipo de lenguaje.</p>
+                    </div>
+                    <div>
+                        <button onclick="seleccionarCurso('contenido-pro')" class="w-full text-center border border-[#00ff66] text-[#00ff66] py-3 font-bold text-xs uppercase tracking-wider hover:bg-[#00ff66] hover:text-black transition mb-4">Aplicar al Programa ↗</button>
+                        <div class="flex items-center justify-center gap-2 bg-black/50 border border-zinc-800/80 p-2 font-mono text-xs tracking-wider uppercase">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff66]"></span>
+                            </span>
+                            <span class="text-zinc-300 font-medium">QUEDAN <span id="seat-count-1" class="text-[#00ff66] font-extrabold text-sm px-1">--</span> CUPOS DISPONIBLES</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-zinc-800 bg-[#1A1F29] p-8 flex flex-col justify-between group hover:border-[#00e5ff] transition duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00e5ff]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00ff66]"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-6"><span class="bg-zinc-800 text-zinc-300 text-[10px] font-mono px-3 py-1 uppercase tracking-widest font-bold">Producción</span><span class="text-zinc-600 text-sm font-mono">0 A PRO</span></div>
+                        <h3 class="font-extrabold text-xl uppercase mb-4 text-white">Edición de Video de 0 a Pro</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-6">edita video con aplicaciones de edicion como capcut y además de herramientas de ia.</p>
+                    </div>
+                    <div>
+                        <button onclick="seleccionarCurso('video-pro')" class="w-full text-center border border-[#00e5ff] text-[#00e5ff] py-3 font-bold text-xs uppercase tracking-wider hover:bg-[#00e5ff] hover:text-black transition mb-4">Aplicar al Programa ↗</button>
+                        <div class="flex items-center justify-center gap-2 bg-black/50 border border-zinc-800/80 p-2 font-mono text-xs tracking-wider uppercase">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff66]"></span>
+                            </span>
+                            <span class="text-zinc-300 font-medium">QUEDAN <span id="seat-count-2" class="text-[#00ff66] font-extrabold text-sm px-1">--</span> CUPOS DISPONIBLES</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-zinc-800 bg-[#1A1F29] p-8 flex flex-col justify-between group hover:border-[#00ff66] transition duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00ff66]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00ff66]"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-6"><span class="bg-[#990000] text-white text-[10px] font-mono px-3 py-1 uppercase tracking-widest font-bold">Tráfico Pago</span><span class="text-zinc-600 text-sm font-mono">Conversión</span></div>
+                        <h3 class="font-extrabold text-xl uppercase mb-4 text-white">TikTok y Meta Ads</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-6">haz campañas ganadoras con estas fabulosas herramientas.</p>
+                    </div>
+                    <div>
+                        <button onclick="seleccionarCurso('ads-ganadores')" class="w-full text-center border border-[#00ff66] text-[#00ff66] py-3 font-bold text-xs uppercase tracking-wider hover:bg-[#00ff66] hover:text-black transition mb-4">Aplicar al Programa ↗</button>
+                        <div class="flex items-center justify-center gap-2 bg-black/50 border border-zinc-800/80 p-2 font-mono text-xs tracking-wider uppercase">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff66]"></span>
+                            </span>
+                            <span class="text-zinc-300 font-medium">QUEDAN <span id="seat-count-3" class="text-[#00ff66] font-extrabold text-sm px-1">--</span> CUPOS DISPONIBLES</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-2 border-zinc-800 bg-[#1A1F29] p-8 flex flex-col justify-between group hover:border-[#00e5ff] transition duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00e5ff]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00ff66]"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-6"><span class="bg-zinc-800 text-zinc-300 text-[10px] font-mono px-3 py-1 uppercase tracking-widest font-bold">Automatización</span><span class="text-zinc-600 text-sm font-mono">0 A 100</span></div>
+                        <h3 class="font-extrabold text-xl uppercase mb-4 text-white">Contenido IA de 0 a 100</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-6">te enseñamos a hacer contenido ia rapido facil y sencillo.</p>
+                    </div>
+                    <div>
+                        <button onclick="seleccionarCurso('contenido-ia')" class="w-full text-center border border-[#00e5ff] text-[#00e5ff] py-3 font-bold text-xs uppercase tracking-wider hover:bg-[#00e5ff] hover:text-black transition mb-4">Aplicar al Programa ↗</button>
+                        <div class="flex items-center justify-center gap-2 bg-black/50 border border-zinc-800/80 p-2 font-mono text-xs tracking-wider uppercase">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff66]"></span>
+                            </span>
+                            <span class="text-zinc-300 font-medium">QUEDAN <span id="seat-count-4" class="text-[#00ff66] font-extrabold text-sm px-1">--</span> CUPOS DISPONIBLES</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-2 border-zinc-800 bg-[#1A1F29] p-8 flex flex-col justify-between group hover:border-[#00ff66] transition duration-300 md:col-span-2 lg:col-span-2 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00ff66]"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00ff66]"></div>
+                    <div>
+                        <div class="flex justify-between items-start mb-6"><span class="bg-[#00ff66] text-black text-[10px] font-mono px-3 py-1 uppercase tracking-widest font-bold">Desarrollo</span><span class="text-zinc-600 text-sm font-mono">Web Pro</span></div>
+                        <h3 class="font-extrabold text-xl uppercase mb-4 text-white">Programación IA Pro</h3>
+                        <p class="text-zinc-400 text-xs leading-relaxed mb-6">te enseñamos a hacer tu web y landing page con ia.</p>
+                    </div>
+                    <div>
+                        <button onclick="seleccionarCurso('programacion-ia')" class="w-full text-center border border-[#00ff66] text-[#00ff66] py-3 font-bold text-xs uppercase tracking-wider hover:bg-[#00ff66] hover:text-black transition mb-4">Aplicar al Programa ↗</button>
+                        <div class="flex items-center justify-center gap-2 bg-black/50 border border-zinc-800/80 p-2 font-mono text-xs tracking-wider uppercase">
+                            <span class="flex h-2 w-2 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff66]"></span>
+                            </span>
+                            <span class="text-zinc-300 font-medium">QUEDAN <span id="seat-count-5" class="text-[#00ff66] font-extrabold text-sm px-1">--</span> CUPOS DISPONIBLES</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#0E1117] py-32 px-6 border-b-4 border-black relative">
+        <div class="container mx-auto max-w-5xl">
+            <p class="text-[#00e5ff] uppercase tracking-widest text-xs font-semibold mb-3">★ ANTES DE APLICAR</p>
+            <h2 class="font-extrabold text-4xl md:text-6xl leading-none uppercase mb-16">¿ESTO ES<br>PARA TI?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="border-2 border-[#00ff66] bg-[#0c0e11] p-8 relative shadow-[0_0_30px_rgba(0,255,102,0.1)]">
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00ff66]"></div>
+                    <h4 class="font-extrabold text-lg uppercase tracking-wider text-[#00ff66] mb-6 flex items-center gap-3">
+                        <span class="text-2xl">✦</span> SÍ ES PARA TI SI...
+                    </h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><span class="text-[#00ff66] mt-0.5 shrink-0">→</span>Quieres vivir de crear contenido o ya creas pero no monetizas.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><span class="text-[#00ff66] mt-0.5 shrink-0">→</span>Tienes un negocio y necesitas comunicarlo mejor en redes.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><span class="text-[#00ff66] mt-0.5 shrink-0">→</span>Estás dispuesto a aprender, practicar y aplicar desde el día uno.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><span class="text-[#00ff66] mt-0.5 shrink-0">→</span>Buscas una comunidad seria, no un curso más que acumula polvo.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><span class="text-[#00ff66] mt-0.5 shrink-0">→</span>No tienes experiencia previa y quieres arrancar desde cero con bases sólidas.</li>
+                    </ul>
+                </div>
+                <div class="border border-zinc-800 bg-[#0c0e11] p-8 relative opacity-70">
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-red-500"></div>
+                    <h4 class="font-extrabold text-lg uppercase tracking-wider text-red-500 mb-6 flex items-center gap-3">
+                        <span class="text-2xl">✕</span> NO ES PARA TI SI...
+                    </h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><span class="text-red-500 mt-0.5 shrink-0">→</span>Buscas resultados sin esfuerzo ni constancia.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><span class="text-red-500 mt-0.5 shrink-0">→</span>No tienes tiempo para dedicarle al menos 3 horas semanales.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><span class="text-red-500 mt-0.5 shrink-0">→</span>Quieres solo un certificado para colgar en la pared.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><span class="text-red-500 mt-0.5 shrink-0">→</span>No estás dispuesto a salir de tu zona de confort.</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><span class="text-red-500 mt-0.5 shrink-0">→</span>Crees que el contenido digital no es un negocio real.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#0E1117] py-32 px-6 border-b-4 border-black">
+        <div class="container mx-auto max-w-5xl">
+            <p class="text-[#00ff66] uppercase tracking-widest text-xs font-semibold mb-3">★ EL CAMINO</p>
+            <h2 class="font-extrabold text-4xl md:text-5xl leading-none uppercase mb-16">ASÍ FUNCIONA<br>EL PROCESO.</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-0">
+                <div class="relative flex flex-col items-start md:items-center text-left md:text-center p-6 border border-zinc-800 bg-[#1A1F29] group hover:border-[#00ff66] transition">
+                    <div class="text-[#00ff66] font-mono text-xs tracking-widest mb-4">01</div>
+                    <div class="w-12 h-12 border-2 border-[#00ff66] flex items-center justify-center mb-4 text-2xl">📅</div>
+                    <h4 class="font-extrabold text-sm uppercase tracking-wide text-white mb-2">RESERVA</h4>
+                    <p class="text-zinc-500 text-xs leading-relaxed">Selecciona tu programa y asegura tu lugar en la cohorte inmediata.</p>
+                </div>
+                <div class="relative flex flex-col items-start md:items-center text-left md:text-center p-6 border border-zinc-800 bg-[#1A1F29] group hover:border-[#00e5ff] transition md:border-l-0">
+                    <div class="text-[#00e5ff] font-mono text-xs tracking-widest mb-4">02</div>
+                    <div class="w-12 h-12 border-2 border-[#00e5ff] flex items-center justify-center mb-4 text-2xl">🎯</div>
+                    <h4 class="font-extrabold text-sm uppercase tracking-wide text-white mb-2">FECHA</h4>
+                    <p class="text-zinc-500 text-xs leading-relaxed">Eliges el día oficial de inicio para el ciclo de tu especialización.</p>
+                </div>
+                <div class="relative flex flex-col items-start md:items-center text-left md:text-center p-6 border border-zinc-800 bg-[#1A1F29] group hover:border-[#00ff66] transition md:border-l-0">
+                    <div class="text-[#00ff66] font-mono text-xs tracking-widest mb-4">03</div>
+                    <div class="w-12 h-12 border-2 border-[#00ff66] flex items-center justify-center mb-4 text-2xl">🚀</div>
+                    <h4 class="font-extrabold text-sm uppercase tracking-wide text-white mb-2">ACCESO</h4>
+                    <p class="text-zinc-500 text-xs leading-relaxed">Obtienes acceso inmediato a tu programa, comunidad y materiales.</p>
+                </div>
+                <div class="relative flex flex-col items-start md:items-center text-left md:text-center p-6 border border-zinc-800 bg-[#1A1F29] group hover:border-[#00e5ff] transition md:border-l-0">
+                    <div class="text-[#00e5ff] font-mono text-xs tracking-widest mb-4">04</div>
+                    <div class="w-12 h-12 border-2 border-[#00e5ff] flex items-center justify-center mb-4 text-2xl">📈</div>
+                    <h4 class="font-extrabold text-sm uppercase tracking-wide text-white mb-2">RESULTADOS</h4>
+                    <p class="text-zinc-500 text-xs leading-relaxed">Aplicas, creas, publicas y empiezas a ver resultados reales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portafolio" class="bg-black/40 py-32 px-6 border-b-4 border-black backdrop-blur-sm">
+        <div class="container mx-auto">
+            <p class="text-[#00e5ff] uppercase tracking-widest text-xs font-semibold mb-3">★ RITMO Y CINEMATOGRAFÍA</p>
+            <h2 class="font-extrabold text-4xl md:text-5xl uppercase leading-none mb-12">NUESTRO PORTAFOLIO DE IMPACTO.</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-black border border-zinc-800 p-2 group hover:border-[#00ff66] transition">
+                    <div class="aspect-video w-full bg-zinc-900 filter grayscale group-hover:grayscale-0 transition relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=400&q=80" alt="Showreel 1" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider mt-3 px-2 text-zinc-400 group-hover:text-white">Commercial Reel</p>
+                </div>
+                <div class="bg-black border border-zinc-800 p-2 group hover:border-[#00ff66] transition">
+                    <div class="aspect-video w-full bg-zinc-900 filter grayscale group-hover:grayscale-0 transition relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=400&q=80" alt="Showreel 2" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider mt-3 px-2 text-zinc-400 group-hover:text-white">Narrative Short Cut</p>
+                </div>
+                <div class="bg-black border border-zinc-800 p-2 group hover:border-[#00ff66] transition">
+                    <div class="aspect-video w-full bg-zinc-900 filter grayscale group-hover:grayscale-0 transition relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=400&q=80" alt="Showreel 3" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider mt-3 px-2 text-zinc-400 group-hover:text-white">Social Hooks Viral</p>
+                </div>
+                <div class="bg-black border border-zinc-800 p-2 group hover:border-[#00ff66] transition">
+                    <div class="aspect-video w-full bg-zinc-900 filter grayscale group-hover:grayscale-0 transition relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80" alt="Showreel 4" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider mt-3 px-2 text-zinc-400 group-hover:text-white">Motion Dynamics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-black py-32 px-6 border-b-4 border-black">
+        <div class="container mx-auto max-w-5xl">
+            <p class="text-[#00ff66] uppercase tracking-widest text-xs font-semibold mb-3">★ RESULTADOS COMPROBADOS</p>
+            <h2 class="font-extrabold text-4xl md:text-5xl uppercase leading-none mb-16">MÉTRICAS: LA VERDAD DEL ALGORITMO.</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="border border-zinc-800 bg-[#0c0e11] p-8 relative opacity-60">
+                    <span class="absolute top-4 right-4 text-xs font-mono text-zinc-600">[Estructura Tradicional]</span>
+                    <h4 class="font-bold text-xl uppercase mb-6 text-zinc-400">Guion Convencional</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1 text-zinc-500"><span>RETENCIÓN PROMEDIO</span> <span>15%</span></div>
+                            <div class="w-full bg-zinc-900 h-2"><div class="bg-zinc-700 h-2 w-[15%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-2 border-[#00ff66] bg-[#0c0e11] p-8 relative shadow-[0_0_30px_rgba(0,255,102,0.15)]">
+                    <span class="absolute top-4 right-4 text-xs font-mono text-[#00ff66]">[Estructura Axxion]</span>
+                    <h4 class="font-bold text-xl uppercase mb-6 text-white">Guion e Impacto Axxion</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1 text-zinc-300"><span>RETENCIÓN PROMEDIO</span> <span class="text-[#00ff66] font-bold">65% + 1M Vistas</span></div>
+                            <div class="w-full bg-zinc-900 h-2"><div class="bg-[#00ff66] h-2 w-[65%] shadow-[0_0_10px_#00ff66]"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" class="bg-black/40 py-32 px-6 border-b-4 border-[#00ff66] backdrop-blur-sm">
+        <div class="container mx-auto">
+            <h2 class="font-extrabold text-4xl md:text-5xl uppercase leading-none text-white mb-16">NUESTROS VISIONARIOS ESTRATÉGICOS.</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-black border border-zinc-800 p-4 flex flex-col justify-between relative">
+                    <div class="w-full aspect-[9/16] bg-black border border-zinc-900 overflow-hidden mb-4">
+                        <video class="w-full h-full object-cover" controls preload="metadata">
+                            <source src="https://docs.google.com/uc?export=download&id=TU_ID_DE_VIDEO_DRIVE_1" type="video/mp4">
+                        </video>
+                    </div>
+                    <h5 class="font-bold uppercase text-base text-[#00e5ff]">Elena Vargas</h5>
+                </div>
+                <div class="bg-black border border-zinc-800 p-4 flex flex-col justify-between relative">
+                    <div class="w-full aspect-[9/16] bg-black border border-zinc-900 overflow-hidden mb-4">
+                        <video class="w-full h-full object-cover" controls preload="metadata">
+                            <source src="https://docs.google.com/uc?export=download&id=TU_ID_DE_VIDEO_DRIVE_2" type="video/mp4">
+                        </video>
+                    </div>
+                    <h5 class="font-bold uppercase text-base text-[#00e5ff]">Luis Ramirez</h5>
+                </div>
+                <div class="bg-black border border-zinc-800 p-4 flex flex-col justify-between relative">
+                    <div class="w-full aspect-[9/16] bg-black border border-zinc-900 overflow-hidden mb-4">
+                        <video class="w-full h-full object-cover" controls preload="metadata">
+                            <source src="https://docs.google.com/uc?export=download&id=TU_ID_DE_VIDEO_DRIVE_3" type="video/mp4">
+                        </video>
+                    </div>
+                    <h5 class="font-bold uppercase text-base text-[#00e5ff]">Marco Soto</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faqs" class="bg-black py-32 px-6 border-b-4 border-black">
+        <div class="container mx-auto max-w-4xl">
+            <p class="text-[#00e5ff] uppercase tracking-widest text-xs font-semibold mb-3">★ CONTROL DE OBJECIONES</p>
+            <h2 class="font-extrabold text-4xl md:text-5xl uppercase leading-none mb-16">PREGUNTAS FRECUENTES.</h2>
+            <div class="space-y-4">
+                
+                <div class="faq-card border border-zinc-800 bg-[#0c0e11] cursor-pointer transition hover:border-[#00ff66]" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-sm md:text-base uppercase tracking-wide">¿Las clases son en vivo o grabadas?</h4>
+                        <span class="faq-icon text-[#00ff66] font-bold text-xl transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 bg-black/40 text-zinc-400 text-sm">
+                        <p class="pb-6 leading-relaxed">Son ambas. El núcleo de nuestra especialización consta de un **programa de 8 clases estratégicas**. Las sesiones se dictan completamente en vivo para mentoría, resolución técnica y revisión de portafolio, pero se cargan en alta definición a tu panel en menos de 24 horas para que repases los assets ilimitadamente.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card border border-zinc-800 bg-[#0c0e11] cursor-pointer transition hover:border-[#00ff66]" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-sm md:text-base uppercase tracking-wide">¿Cuánto dura la cohorte y cuántas horas necesito por semana?</h4>
+                        <span class="faq-icon text-[#00ff66] font-bold text-xl transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 bg-black/40 text-zinc-400 text-sm">
+                        <p class="pb-6 leading-relaxed">La cohorte cubre el plan completo de **8 clases clave**, distribuidas según tu disponibilidad. Nos adaptamos a tu ritmo de vida a través de cuatro formatos técnicos de estudio: sistema diario, interdiario, dual, o un solo día a la semana (sábados o domingos intensivos). Solo necesitas separar de 3 a 5 horas semanales para ejecutar las prácticas obligatorias.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card border border-zinc-800 bg-[#0c0e11] cursor-pointer transition hover:border-[#00ff66]" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-sm md:text-base uppercase tracking-wide">¿Qué pasa si me pierdo una clase?</h4>
+                        <span class="faq-icon text-[#00ff66] font-bold text-xl transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 bg-black/40 text-zinc-400 text-sm">
+                        <p class="pb-6 leading-relaxed">Absolutamente nada. Al trabajar con una infraestructura digital flexible, si te ausentas de una sesión en vivo de tu formato, puedes recuperar el contenido de inmediato analizando la grabación completa en el panel del alumno o coordinando con el equipo de soporte para unirte de manera síncrona a otra de las modalidades activas de la semana.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card border border-zinc-800 bg-[#0c0e11] cursor-pointer transition hover:border-[#00ff66]" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-sm md:text-base uppercase tracking-wide">¿Cómo pago? ¿Aceptan Yape, Plin o cuotas?</h4>
+                        <span class="faq-icon text-[#00ff66] font-bold text-xl transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 bg-black/40 text-zinc-400 text-sm">
+                        <p class="pb-6 leading-relaxed">Cerrar tu matrícula es directo y sin fricciones. Aceptamos transferencias bancarias internacionales, tarjetas de crédito/débito y opciones rápidas de pago móvil como **Yape y Plin**. Al reservar tu cupo para la cohorte a través del formulario de abajo, habilitamos opciones personalizadas de financiamiento en cuotas mensuales para que amortices tu inscripción de forma cómoda.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card border border-zinc-800 bg-[#0c0e11] cursor-pointer transition hover:border-[#00ff66]" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-sm md:text-base uppercase tracking-wide">¿Necesito seguidores o experiencia previa para empezar?</h4>
+                        <span class="faq-icon text-[#00ff66] font-bold text-xl transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 bg-black/40 text-zinc-400 text-sm">
+                        <p class="pb-6 leading-relaxed">No, en lo absoluto. El pipeline estratégico está diseñado para llevarte desde cero absoluto —tengas 0 seguidores o nunca hayas abierto un software de edición— hasta maquetar pipelines profesionales de automatización y retención. Ensenamos el trasfondo psicológico algorítmico, que es lo que verdaderamente fabrica la autoridad digital.</p>
+                    </div>
+                </div>
+
+                <div class="faq-card border border-zinc-800 bg-[#0c0e11] cursor-pointer transition hover:border-[#00ff66]" onclick="toggleFaq(this)">
+                    <div class="p-6 flex justify-between items-center select-none">
+                        <h4 class="font-bold text-sm md:text-base uppercase tracking-wide">¿Tengo acceso al material después de que termina la cohorte?</h4>
+                        <span class="faq-icon text-[#00ff66] font-bold text-xl transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 bg-black/40 text-zinc-400 text-sm">
+                        <p class="pb-6 leading-relaxed">Sí, el acceso es de por vida. Una vez que culminan tus **8 clases**, tu membresía de alumno de la cohorte se mantiene activa de forma permanente. Esto te da el derecho de descargar actualizaciones de plantillas, presets, configuraciones de IA y pipelines de anuncios sin pagar un solo centavo extra en el futuro.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="reserva" class="bg-black/40 py-32 px-6 relative border-b-4 border-black backdrop-blur-sm">
+        <div class="container mx-auto">
+            <div class="max-w-3xl mb-12">
+                <h2 class="font-extrabold text-4xl md:text-5xl uppercase leading-none text-white mb-4">
+                    ELIGE TU FECHA DE INICIO Y <span class="text-[#00e5ff]">RESERVA TU LUGAR</span>
+                </h2>
+                <p class="text-zinc-400 text-sm font-medium max-w-xl leading-relaxed">
+                    Selecciona tu curso, elige la fecha de inicio de la próxima cohorte y reserva tu lugar. Sin llamadas, sin esperas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start bg-black/40 p-8 border border-zinc-800">
+                <form class="lg:col-span-5 space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">Nombre *</label>
+                        <input type="text" id="form-nombre" required class="w-full bg-[#121212] border border-zinc-800 p-3 text-sm text-white focus:outline-none focus:border-[#00ff66]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">Correo *</label>
+                        <input type="email" id="form-correo" required class="w-full bg-[#121212] border border-zinc-800 p-3 text-sm text-white focus:outline-none focus:border-[#00ff66]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">WhatsApp (opcional)</label>
+                        <input type="tel" class="w-full bg-[#121212] border border-zinc-800 p-3 text-sm text-white focus:outline-none focus:border-[#00ff66]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-400 mb-2">Curso de Interés *</label>
+                        <select id="select-curso" onchange="actualizarCalendlyPorSeleccion()" required class="w-full bg-[#121212] border border-zinc-800 p-3 text-sm text-zinc-400 focus:outline-none focus:border-[#00ff66] focus:text-white appearance-none rounded-none">
+                            <option value="" disabled selected>Selecciona una opción...</option>
+                            <option value="contenido-pro">Creación de Contenido Pro</option>
+                            <option value="video-pro">Edición de Video de 0 a Pro (CapCut & IA)</option>
+                            <option value="ads-ganadores">TikTok y Meta Ads (Campañas Ganadoras)</option>
+                            <option value="contenido-ia">Contenido IA de 0 a 100</option>
+                            <option value="programacion-ia">Programación IA Pro (Webs & Landings)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-[#00ff66] text-black p-4 font-extrabold text-sm uppercase tracking-wider hover:bg-[#00e5ff] transition">Reservar mi lugar →</button>
+                    
+                    <div class="flex items-center gap-2 mt-3 justify-center md:justify-start">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00ff66] opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#00ff66]"></span>
+                        </span>
+                        <span id="cohort-seats" class="font-mono text-xs text-zinc-400 tracking-wide uppercase">Selecciona un curso para ver cupos</span>
+                    </div>
+                </form>
+                <div class="lg:col-span-7 bg-[#0c0e11] border-2 border-black p-4 min-h-[580px] relative">
+                    <div id="calendly-container" class="w-full h-[530px]"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black pt-20 pb-8 text-white relative overflow-hidden border-t-4 border-[#00e5ff]">
+        <div class="container mx-auto px-6 z-10 relative">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                <div>
+                    <h3 class="font-extrabold text-3xl text-[#00ff66] mb-4">CONOCIMIENTO A LA VANGUARDIA.</h3>
+                    <p class="text-zinc-300 text-sm max-w-xs">Boletín para creadores que transforman ideas en mensajes de alto impacto.</p>
+                </div>
+                <div class="flex flex-col space-y-3 text-sm font-semibold">
+                    <span class="text-[#00ff66] font-normal">/ ENLACES RÁPIDOS</span>
+                    <a href="#about" class="hover:underline">SOBRE NOSOTROS</a>
+                    <a href="#cursos" class="hover:underline">CURSOS</a>
+                    <a href="#portafolio" class="hover:underline">PORTAFOLIO</a>
+                    <a href="#blog" class="hover:underline">BLOG</a>
+                </div>
+                <div class="flex flex-col space-y-3 text-sm font-semibold">
+                    <span class="text-[#00ff66] font-normal">/ REDES OFICIALES</span>
+                    <a href="https://www.instagram.com/leonardoleoncontenidopro/" target="_blank" class="hover:text-white hover:underline">INSTAGRAM ↗</a>
+                    <a href="https://www.tiktok.com/@leonardoleon.videopro" target="_blank" class="hover:text-white hover:underline">TIKTOK ↗</a>
+                    <a href="https://www.youtube.com/@leonardoleon-n4y" target="_blank" class="hover:text-white hover:underline">YOUTUBE ↗</a>
+                </div>
+            </div>
+            <div class="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium tracking-widest text-zinc-500">
+                <p>© 2026 AXXION ACADEMY. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="exit-popup" class="fixed inset-0 bg-black/90 z-[100] flex items-center justify-center hidden backdrop-blur-md p-4">
+        <div class="bg-[#1A1F29] border-2 border-[#00ff66] p-8 max-w-md w-full relative shadow-[0_0_50px_rgba(0,255,102,0.3)]">
+            <button onclick="closeExitPopup()" class="absolute top-4 right-4 text-zinc-500 hover:text-white font-mono text-xs tracking-widest uppercase">X Cerrar</button>
+            <span class="text-[10px] font-mono text-[#00ff66] uppercase tracking-widest block mb-2">[ Acceso Inmediato ]</span>
+            <h3 class="font-extrabold text-2xl uppercase tracking-tight text-white mb-4">¡ESPERA! NO TE VAYAS CON LAS MANOS VACÍAS.</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed mb-6">Regístrate abajo para descargar gratis nuestra <strong class="text-white">Guía de Retención Psicológica</strong> y aprende la estructura exacta para romper el scroll en 3 segundos.</p>
+            <form class="space-y-4" onsubmit="alert('¡Guía enviada con éxito!'); closeExitPopup(); return false;">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-zinc-400 mb-1">Tu Correo Electrónico Principal *</label>
+                    <input type="email" required placeholder="tu@correo.com" class="w-full bg-black border border-zinc-800 p-3 text-xs text-white focus:outline-none focus:border-[#00e5ff] rounded-none">
+                </div>
+                <button type="submit" class="w-full bg-[#00ff66] text-black py-3 font-extrabold text-xs uppercase tracking-wider hover:bg-[#00e5ff] transition">Obtener Guía Gratis ↗</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="https://wa.me/51939143052?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20Axxion%20Academy" target="_blank"
+       class="fixed bottom-6 right-6 z-[90] bg-[#25D366] text-white w-14 h-14 flex items-center justify-center shadow-[0_0_20px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform duration-200">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script>
+        const usuarioCalendly = "TU_USUARIO_DE_CALENDLY";
+        const fechaCierre = new Date(); fechaCierre.setDate(fechaCierre.getDate() + 3); 
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const bar1 = document.getElementById('bar1'); const bar2 = document.getElementById('bar2'); const bar3 = document.getElementById('bar3');
+            menu.classList.toggle('hidden');
+            if (!menu.classList.contains('hidden')) {
+                bar1.style.transform = 'translateY(8px) rotate(45deg)'; bar2.style.opacity = '0'; bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+            } else {
+                bar1.style.transform = ''; bar2.style.opacity = '1'; bar3.style.transform = '';
+            }
+        }
+
+        function actualizarContador() {
+            const ahora = new Date(); const diferencia = fechaCierre - ahora;
+            if (diferencia <= 0) { document.getElementById('countdown').innerText = "INSCRIPCIONES CERRADAS"; return; }
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+            document.getElementById('countdown').innerText = `${dias}d : ${horas.toString().padStart(2, '0')}h : ${minutes.toString().padStart(2, '0')}m : ${segundos.toString().padStart(2, '0')}s`;
+        }
+        setInterval(actualizarContador, 1000);
+
+        // =========================================================================
+        // CONTROL DE ESCASEZ SEGURO Y SÍNCRONO (CORREGIDO CORRIENDO AL 100%)
+        // =========================================================================
+        function iniciarYControlarCupos() {
+            const TIEMPO_FRENESI = 70 * 1000; 
+            const ahora = new Date().getTime();
+            
+            let axxionSession = JSON.parse(localStorage.getItem('axxion_scarcity_v5'));
+            
+            if (!axxionSession) {
+                axxionSession = {
+                    timestampInicio: ahora,
+                    frenesiDisparado: false,
+                    cursosIniciales: {
+                        "contenido-pro": Math.floor(Math.random() * (12 - 6 + 1)) + 6,
+                        "video-pro": Math.floor(Math.random() * (12 - 6 + 1)) + 6,
+                        "ads-ganadores": Math.floor(Math.random() * (12 - 6 + 1)) + 6,
+                        "contenido-ia": Math.floor(Math.random() * (12 - 6 + 1)) + 6,
+                        "programacion-ia": Math.floor(Math.random() * (12 - 6 + 1)) + 6
+                    },
+                    cursosReducidos: {
+                        "contenido-pro": Math.floor(Math.random() * (5 - 2 + 1)) + 2,
+                        "video-pro": Math.floor(Math.random() * (5 - 2 + 1)) + 2,
+                        "ads-ganadores": Math.floor(Math.random() * (5 - 2 + 1)) + 2,
+                        "contenido-ia": Math.floor(Math.random() * (5 - 2 + 1)) + 2,
+                        "programacion-ia": Math.floor(Math.random() * (5 - 2 + 1)) + 2
+                    }
+                };
+                localStorage.setItem('axxion_scarcity_v5', JSON.stringify(axxionSession));
+            }
+
+            const tiempoNavegado = maximoTiempoNavegacion(ahora, axxionSession.timestampInicio);
+
+            document.getElementById('seat-count-1').innerText = axxionSession.cursosIniciales["contenido-pro"];
+            document.getElementById('seat-count-2').innerText = axxionSession.cursosIniciales["video-pro"];
+            document.getElementById('seat-count-3').innerText = axxionSession.cursosIniciales["ads-ganadores"];
+            document.getElementById('seat-count-4').innerText = axxionSession.cursosIniciales["contenido-ia"];
+            document.getElementById('seat-count-5').innerText = axxionSession.cursosIniciales["programacion-ia"];
+
+            if (tiempoNavegado >= TIEMPO_FRENESI && !axxionSession.frenesiDisparado) {
+                axxionSession.frenesiDisparado = true;
+                localStorage.setItem('axxion_scarcity_v5', JSON.stringify(axxionSession));
+            }
+
+            const mapaActivo = axxionSession.frenesiDisparado ? axxionSession.cursosReducidos : axxionSession.cursosIniciales;
+
+            const sumaTotalActual = mapaActivo["contenido-pro"] + mapaActivo["video-pro"] + mapaActivo["ads-ganadores"] + mapaActivo["contenido-ia"] + mapaActivo["programacion-ia"];
+            const elGlobal = document.getElementById('global-seats');
+            if (elGlobal) elGlobal.innerText = `QUEDAN ${sumaTotalActual} CUPOS TOTALES`;
+
+            return { axxionSession, mapaActivo };
+        }
+
+        function maximoTiempoNavegacion(tActual, tInicio) { return tActual - tInicio; }
+
+        function actualizarCupoFormulario() {
+            const selector = document.getElementById('select-curso');
+            const elForm = document.getElementById('cohort-seats');
+            if (!selector || !elForm) return;
+
+            const cursoSeleccionado = selector.value;
+            if (!cursoSeleccionado) {
+                elForm.innerHTML = "Selecciona un curso para ver cupos";
+                return;
+            }
+
+            const { mapaActivo } = ordenarDatosFieles();
+            const cuposLibresFinales = mapaActivo[cursoSeleccionado] - 1;
+            elForm.innerHTML = `<span class="text-[#00ff66] font-bold">${cuposLibresFinales}</span> cupos libres para esta cohorte`;
+        }
+
+        function ordenarDatosFieles() {
+            const ahora = new Date().getTime();
+            let session = JSON.parse(localStorage.getItem('axxion_scarcity_v5'));
+            if(!session) return { mapaActivo: { "contenido-pro": 8, "video-pro": 8, "ads-ganadores": 8, "contenido-ia": 8, "programacion-ia": 8 } };
+            const tiempoNavegado = ahora - session.timestampInicio;
+            if (tiempoNavegado >= 70000 && !session.frenesiDisparado) {
+                session.frenesiDisparado = true;
+                localStorage.setItem('axxion_scarcity_v5', JSON.stringify(session));
+            }
+            const mapaActivo = session.frenesiDisparado ? session.cursosReducidos : session.cursosIniciales;
+            return { session, mapaActivo };
+        }
+
+        function toggleFaq(card) {
+            const isActive = card.classList.contains('active');
+            document.querySelectorAll('.faq-card').forEach(c => c.classList.remove('active'));
+            if (!isActive) card.classList.add('active');
+        }
+
+        let popupDisparado = false;
+        document.addEventListener('mousemove', (e) => {
+            if (e.clientY <= 15 && !popupDisparado) {
+                document.getElementById('exit-popup').classList.remove('hidden');
+                popupDisparado = true;
+            }
+        });
+        function closeExitPopup() { document.getElementById('exit-popup').classList.add('hidden'); }
+
+        function seleccionarCurso(slugCurso) {
+            const selector = document.getElementById('select-curso'); 
+            selector.value = slugCurso;
+            document.getElementById('reserva').scrollIntoView({ behavior: 'smooth' });
+            actualizarCalendlyPorSeleccion();
+        }
+
+        function cargarCalendlyDinamico(cursoSeleccionado = "") {
+            const container = document.getElementById('calendly-container'); container.innerHTML = ""; 
+            const nombre = document.getElementById('form-nombre').value || ""; const correo = document.getElementById('form-correo').value || "";
+            let textoCurso = "";
+            if(cursoSeleccionado === "contenido-pro") textoCurso = "Creación de Contenido Pro";
+            if(cursoSeleccionado === "video-pro") textoCurso = "Edición de Video de 0 a Pro";
+            if(cursoSeleccionado === "ads-ganadores") textoCurso = "TikTok y Meta Ads";
+            if(cursoSeleccionado === "contenido-ia") textoCurso = "Contenido IA de 0 a 100";
+            if(cursoSeleccionado === "programacion-ia") textoCurso = "Programación IA Pro";
+
+            let urlCalendly = `https://calendly.com/${usuarioCalendly}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=0c0e11&text_color=ffffff&primary_color=00ff66`;
+            if(nombre) urlCalendly += `&name=${encodeURIComponent(nombre)}`;
+            if(correo) urlCalendly += `&email=${encodeURIComponent(correo)}`;
+            if(textoCurso) urlCalendly += `&a1=${encodeURIComponent(textoCurso)}`;
+
+            const iframe = document.createElement('iframe'); iframe.src = urlCalendly; iframe.style.width = "100%"; iframe.style.height = "100%"; iframe.style.border = "0"; container.appendChild(iframe);
+        }
+
+        function actualizarCalendlyPorSeleccion() { 
+            const curso = document.getElementById('select-curso').value; 
+            cargarCalendlyDinamico(curso); 
+            actualizarCupoFormulario(); 
+        }
+        
+        setInterval(() => { iniciarYControlarCupos(); actualizarCupoFormulario(); }, 1000);
+
+        window.addEventListener('DOMContentLoaded', () => { 
+            setTimeout(() => { 
+                iniciarYControlarCupos(); 
+                cargarCalendlyDinamico(); 
+                actualizarContador(); 
+                actualizarCupoFormulario();
+            }, 500); 
+        });
+    </script>
+</body>
+</html>
